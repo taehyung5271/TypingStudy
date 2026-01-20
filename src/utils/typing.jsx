@@ -1,13 +1,5 @@
-export function getCorrectLength(text, input) {
-  let count = 0;
-  for (let i = 0; i < input.length; i++) {
-    if (input[i] === text[i]) count++;
-    else break;
-  }
-  return count;
-}
 
-export function getTypingStatus(text, userInput) {
+export function getTypingStatus(text, userInput) {``
   return text.split("").map((char, index) => {
     const inputChar = userInput[index];
 
@@ -26,3 +18,21 @@ export function getTypingStatus(text, userInput) {
 export function isTypingCompleted(text, userInput) {
   return text.length > 0 && text === userInput;
 }
+// utils/typing.js
+export function getCorrectLength(text, input) {
+  let count = 0;
+  for (let i = 0; i < input.length; i++) {
+    if (text[i] === input[i]) {
+      count++;
+    } else {
+      break; // ❗ 틀린 순간 멈춤
+    }
+  }
+  return count;
+}
+
+export function getProgressPercent(text, input) {
+  const correctLength = getCorrectLength(text, input);
+  return Math.floor((correctLength / text.length) * 100);
+}
+

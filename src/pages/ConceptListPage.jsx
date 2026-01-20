@@ -1,22 +1,25 @@
-import { useNavigate } from "react-router-dom";
-import concepts from "../data/concepts";
+import { Link } from "react-router-dom";
 
-function ConceptListPage() {
-  const navigate = useNavigate();
-
+function ConceptListPage({ concepts }) {
   return (
-    <div>
-      <h1>개념 목록</h1>
-
+    <ul>
       {concepts.map((concept) => (
-        <button
+        <li
           key={concept.id}
-          onClick={() => navigate(`/typing/${concept.id}`)}
+          style={{
+            color: concept.memorized ? "#aaa" : "#000",
+            textDecoration: concept.memorized
+              ? "line-through"
+              : "none",
+          }}
         >
-          {concept.title}
-        </button>
+          <Link to={`/typing/${concept.id}`}>
+            {concept.title}
+          </Link>
+          {concept.memorized && " ✅"}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

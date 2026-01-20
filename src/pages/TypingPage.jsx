@@ -1,35 +1,69 @@
-import { useParams } from "react-router-dom";
-import { useState } from "react";
-import concepts from "../data/concepts";
+import { useParams, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import TypingText from "../components/typing/TypingText";
 import TypingInput from "../components/typing/TypingInput";
-import { getTypingStatus, isTypingCompleted } from "../utils/typing";
+import {
+  getTypingStatus,
+  isTypingCompleted,
+} from "../utils/typing";
 
-function TypingPage() {
+function TypingPage({ concepts, onMemorized }) {
   const { id } = useParams();
+  const navigate = useNavigate();
+
   const concept = concepts.find(
-    (item) => item.id === Number(id)
+    (c) => c.id === Number(id)
   );
 
   const [userInput, setUserInput] = useState("");
+  const [count, setCount] = useState(concept?.count ?? 0);
 
-  // ⛑ 방어 코드 (아주 중요)
   if (!concept) {
     return <p>개념을 찾을 수 없습니다.</p>;
   }
 
-  const typingStatus = getTypingStatus(concept.text, userInput);
-  const completed = isTypingCompleted(concept.text, userInput);
+  const completed = isTypingCompleted(
+    concept.text,
+    userInput
+  );
+
+  useEffect(() => {
+  if (userInput === concept.text && concept.text.length > 0) {
+    setCount((prev) => prev + 1);
+    setUserInput("");
+  }
+}, [userInput, concept.text]);
+
+
+  const typingStatus = getTypingStatus(
+    concept.text,
+    userInput
+  );
 
   return (
     <>
       <h1>{concept.title}</h1>
+      <p>✍️ 깜지 {count}번째</p>
 
       <TypingText typingStatus={typingStatus} />
-
       <TypingInput value={userInput} onChange={setUserInput} />
 
-      {completed && <p>🎉 한 번 완료!</p>}
+      {/* 🔥 항상 보이는 Floating Button */}
+      <button
+        onClick={() => {
+          onMemorized(concept.id);
+          navigate("/");
+        }}
+        style={{
+          position: "fixed",
+          right: 20,
+          bottom: 20,
+          fontSize: "20px",
+        }}
+      >
+        ✅ 외웠다
+      </button>
+      
     </>
   );
 }

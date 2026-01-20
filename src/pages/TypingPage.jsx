@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import TypingInput from "../components/typing/TypingInput";
+import TypingText from "../components/typing/TypingText";
 import { getTotalProgress } from "../utils/typing";
 
 function TypingPage({ concepts, onMemorized }) {
@@ -13,14 +14,10 @@ function TypingPage({ concepts, onMemorized }) {
     return <p>개념을 찾을 수 없습니다.</p>;
   }
 
-  const lines = concept.text
-    .split("\n")
-    .map((line) => line.trim());
+  const lines = concept.text.split("\n").map((line) => line.trim());
 
   // ✅ 줄별 입력 상태
-  const [inputs, setInputs] = useState(
-    Array(lines.length).fill("")
-  );
+  const [inputs, setInputs] = useState(Array(lines.length).fill(""));
 
   // 깜지 횟수
   const [count, setCount] = useState(concept?.count ?? 0);
@@ -38,9 +35,7 @@ function TypingPage({ concepts, onMemorized }) {
 
   // ✅ 모든 줄 완료 체크
   useEffect(() => {
-    const allCompleted = lines.every(
-      (line, i) => inputs[i] === line
-    );
+    const allCompleted = lines.every((line, i) => inputs[i] === line);
 
     if (allCompleted && lines.length > 0) {
       setCount((prev) => prev + 1);
@@ -76,29 +71,16 @@ function TypingPage({ concepts, onMemorized }) {
       </div>
 
       {/* ✅ 줄 + 입력창 세트 */}
-      {lines.map((line, index) => {
-        const isCorrectSoFar = line.startsWith(inputs[index]);
+      {lines.map((line, index) => (
+        <div key={index} style={{ marginBottom: "16px" }}>
+          <TypingText line={line} input={inputs[index]} />
 
-        return (
-          <div key={index} style={{ marginBottom: "16px" }}>
-            <div
-              style={{
-                fontWeight: "bold",
-                color: isCorrectSoFar ? "#000" : "red",
-              }}
-            >
-              {line}
-            </div>
-
-            <TypingInput
-              value={inputs[index]}
-              onChange={(value) =>
-                handleInputChange(index, value)
-              }
-            />
-          </div>
-        );
-      })}
+          <TypingInput
+            value={inputs[index]}
+            onChange={(value) => handleInputChange(index, value)}
+          />
+        </div>
+      ))}
 
       {/* Floating Button */}
       <button

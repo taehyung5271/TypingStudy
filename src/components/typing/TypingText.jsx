@@ -1,21 +1,21 @@
-function TypingText({ lines, currentLine, userInput }) {
+function TypingText({ line, input }) {
   return (
-    <div>
-      {lines.map((line, index) => {
-        const isActive = index === currentLine;
-        const isCompleted = index < currentLine;
+    <div style={{ fontSize: "16px", lineHeight: "1.6" }}>
+      {line.split("").map((char, idx) => {
+        let color = "#000";
+
+        if (idx < input.length) {
+          if (char === input[idx]) {
+            color = "green";
+          } else {
+            color = "red";
+          }
+        }
 
         return (
-          <div
-            key={index}
-            style={{
-              padding: "4px 0",
-              color: isCompleted ? "#999" : "#000",
-              fontWeight: isActive ? "bold" : "normal",
-            }}
-          >
-            {line}
-          </div>
+          <span key={idx} style={{ color }}>
+            {char}
+          </span>
         );
       })}
     </div>

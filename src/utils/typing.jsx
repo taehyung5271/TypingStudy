@@ -36,3 +36,20 @@ export function getProgressPercent(text, input) {
   return Math.floor((correctLength / text.length) * 100);
 }
 
+export function getTotalProgress(lines, inputs) {
+  const totalLength = lines.join("").length;
+
+  let correct = 0;
+
+  lines.forEach((line, i) => {
+    for (let j = 0; j < inputs[i].length; j++) {
+      if (line[j] === inputs[i][j]) {
+        correct++;
+      } else {
+        break;
+      }
+    }
+  });
+
+  return Math.floor((correct / totalLength) * 100);
+}

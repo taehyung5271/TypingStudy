@@ -1,22 +1,24 @@
-function TypingText({ typingStatus }) {
+function TypingText({ lines, currentLine, userInput }) {
   return (
-    <p>
-      {typingStatus.map((item, index) => (
-        <span
-          key={index}
-          style={{
-            color:
-              item.status === "correct"
-                ? "green"
-                : item.status === "wrong"
-                ? "red"
-                : "#999",
-          }}
-        >
-          {item.char}
-        </span>
-      ))}
-    </p>
+    <div>
+      {lines.map((line, index) => {
+        const isActive = index === currentLine;
+        const isCompleted = index < currentLine;
+
+        return (
+          <div
+            key={index}
+            style={{
+              padding: "4px 0",
+              color: isCompleted ? "#999" : "#000",
+              fontWeight: isActive ? "bold" : "normal",
+            }}
+          >
+            {line}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

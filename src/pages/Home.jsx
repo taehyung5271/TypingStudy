@@ -1,13 +1,13 @@
 import UploadArea from "../components/upload/UploadArea";
 import ConceptList from "../components/list/ConceptList";
-import { useState } from "react";
+import { useConcepts } from "../context/ConceptContext";
 
 function Home() {
-  const [concepts, setConcepts] = useState([]);
+  const { concepts } = useConcepts();
 
   return (
     <>
-      <UploadArea onAdd={setConcepts} />
+      <UploadArea />
       <ConceptList concepts={concepts} />
     </>
   );

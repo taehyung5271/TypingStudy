@@ -3,10 +3,15 @@ import { useState, useEffect } from "react";
 import TypingInput from "../components/typing/TypingInput";
 import TypingText from "../components/typing/TypingText";
 import { getTotalProgress } from "../utils/typing";
+import { useRef } from "react";
+
 
 function TypingPage({ concepts, onMemorized }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  //
+  const inputRefs = useRef([]);
+
 
   const concept = concepts.find((c) => c.id === Number(id));
 

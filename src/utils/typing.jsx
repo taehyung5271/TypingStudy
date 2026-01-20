@@ -6,3 +6,23 @@ export function getCorrectLength(text, input) {
   }
   return count;
 }
+
+export function getTypingStatus(text, userInput) {
+  return text.split("").map((char, index) => {
+    const inputChar = userInput[index];
+
+    if (inputChar == null) {
+      return { char, status: "pending" }; // 아직 안침
+    }
+
+    if (char === inputChar) {
+      return { char, status: "correct" };
+    }
+
+    return { char, status: "wrong" };
+  });
+}
+
+export function isTypingCompleted(text, userInput) {
+  return text.length > 0 && text === userInput;
+}

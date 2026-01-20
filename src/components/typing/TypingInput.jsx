@@ -1,10 +1,11 @@
 function TypingInput({ value, onChange }) {
   return (
-    <textarea
+    <input
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      placeholder="그대로 입력하세요"
+      placeholder="여기에 타이핑..."
     />
   );
 }
+
 export default TypingInput;

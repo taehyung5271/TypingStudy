@@ -1,14 +1,14 @@
-function TypingInput({ value, onChange }) {
+function TypingInput({ value, onChange, onKeyDown, inputRef }) {
   return (
     <input
-      autoFocus
+      ref={inputRef}
       value={value}
       onChange={(e) => onChange(e.target.value)}
+      onKeyDown={onKeyDown}
       style={{
         width: "100%",
-        fontSize: "16px",
-        marginTop: "12px",
         padding: "8px",
+        fontSize: "16px",
       }}
     />
   );

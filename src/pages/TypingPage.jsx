@@ -1,17 +1,14 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import TypingInput from "../components/typing/TypingInput";
 import TypingText from "../components/typing/TypingText";
 import { getTotalProgress } from "../utils/typing";
-import { useRef } from "react";
-
 
 function TypingPage({ concepts, onMemorized }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  //
-  const inputRefs = useRef([]);
 
+  const inputRefs = useRef([]); // ✅ 추가
 
   const concept = concepts.find((c) => c.id === Number(id));
 
@@ -21,13 +18,9 @@ function TypingPage({ concepts, onMemorized }) {
 
   const lines = concept.text.split("\n").map((line) => line.trim());
 
-  // ✅ 줄별 입력 상태
   const [inputs, setInputs] = useState(Array(lines.length).fill(""));
-
-  // 깜지 횟수
   const [count, setCount] = useState(concept?.count ?? 0);
 
-  // 진행률
   const progress = getTotalProgress(lines, inputs);
 
   const handleInputChange = (index, value) => {
@@ -38,13 +31,31 @@ function TypingPage({ concepts, onMemorized }) {
     });
   };
 
-  // ✅ 모든 줄 완료 체크
+  // ✅ Enter 키 처리
+  const handleKeyDown = (e, index) => {
+    if (e.key !== "Enter") return;
+
+    // 현재 줄이 정확히 맞았을 때만
+    if (inputs[index] === lines[index]) {
+      const nextInput = inputRefs.current[index + 1];
+      if (nextInput) {
+        nextInput.focus();
+      }
+    }
+  };
+
+  // ✅ 모든 줄 완료 시 깜지 +1 & 리셋
   useEffect(() => {
     const allCompleted = lines.every((line, i) => inputs[i] === line);
 
     if (allCompleted && lines.length > 0) {
       setCount((prev) => prev + 1);
       setInputs(Array(lines.length).fill(""));
+
+      // 첫 줄로 포커스
+      setTimeout(() => {
+        inputRefs.current[0]?.focus();
+      }, 0);
     }
   }, [inputs, lines]);
 
@@ -75,7 +86,7 @@ function TypingPage({ concepts, onMemorized }) {
         <p>📊 진행률 {progress}%</p>
       </div>
 
-      {/* ✅ 줄 + 입력창 세트 */}
+      {/* 줄 + 입력 */}
       {lines.map((line, index) => (
         <div key={index} style={{ marginBottom: "16px" }}>
           <TypingText line={line} input={inputs[index]} />
@@ -83,6 +94,8 @@ function TypingPage({ concepts, onMemorized }) {
           <TypingInput
             value={inputs[index]}
             onChange={(value) => handleInputChange(index, value)}
+            onKeyDown={(e) => handleKeyDown(e, index)}
+            inputRef={(el) => (inputRefs.current[index] = el)}
           />
         </div>
       ))}

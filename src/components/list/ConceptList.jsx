@@ -1,18 +1,15 @@
-import { Link } from "react-router-dom";
-import { concepts } from "../data/concepts";
+import ConceptItem from "./ConceptItem";
 
-function ConceptListPage() {
+function ConceptList({ concepts }) {
   return (
     <ul>
       {concepts.map((concept) => (
         <li key={concept.id}>
-          <Link to={`/typing/${concept.id}`}>
-            {concept.title}
-          </Link>
+          <ConceptItem concept={concept} />
         </li>
       ))}
     </ul>
   );
 }
 
-export default ConceptListPage;
+export default ConceptList;

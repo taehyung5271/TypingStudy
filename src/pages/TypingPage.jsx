@@ -3,12 +3,14 @@ import { useState, useEffect, useRef } from "react";
 import TypingInput from "../components/typing/TypingInput";
 import TypingText from "../components/typing/TypingText";
 import { getTotalProgress } from "../utils/typing";
+import { useConcepts } from "../context/ConceptContext"; 
 
-function TypingPage({ concepts, onMemorized }) {
+function TypingPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { concepts, toggleMemorized } = useConcepts(); 
 
-  const inputRefs = useRef([]); // ✅ 추가
+  const inputRefs = useRef([]);
 
   const concept = concepts.find((c) => c.id === Number(id));
 
@@ -31,11 +33,9 @@ function TypingPage({ concepts, onMemorized }) {
     });
   };
 
-  // ✅ Enter 키 처리
   const handleKeyDown = (e, index) => {
     if (e.key !== "Enter") return;
 
-    // 현재 줄이 정확히 맞았을 때만
     if (inputs[index] === lines[index]) {
       const nextInput = inputRefs.current[index + 1];
       if (nextInput) {
@@ -44,7 +44,6 @@ function TypingPage({ concepts, onMemorized }) {
     }
   };
 
-  // ✅ 모든 줄 완료 시 깜지 +1 & 리셋
   useEffect(() => {
     const allCompleted = lines.every((line, i) => inputs[i] === line);
 
@@ -52,7 +51,6 @@ function TypingPage({ concepts, onMemorized }) {
       setCount((prev) => prev + 1);
       setInputs(Array(lines.length).fill(""));
 
-      // 첫 줄로 포커스
       setTimeout(() => {
         inputRefs.current[0]?.focus();
       }, 0);
@@ -64,7 +62,6 @@ function TypingPage({ concepts, onMemorized }) {
       <h1>{concept.title}</h1>
       <p>✍️ 깜지 {count}번째</p>
 
-      {/* 진행률 바 */}
       <div style={{ marginBottom: "12px" }}>
         <div
           style={{
@@ -86,7 +83,6 @@ function TypingPage({ concepts, onMemorized }) {
         <p>📊 진행률 {progress}%</p>
       </div>
 
-      {/* 줄 + 입력 */}
       {lines.map((line, index) => (
         <div key={index} style={{ marginBottom: "16px" }}>
           <TypingText line={line} input={inputs[index]} />
@@ -100,10 +96,9 @@ function TypingPage({ concepts, onMemorized }) {
         </div>
       ))}
 
-      {/* Floating Button */}
       <button
         onClick={() => {
-          onMemorized(concept.id);
+          toggleMemorized(concept.id); 
           navigate("/");
         }}
         style={{

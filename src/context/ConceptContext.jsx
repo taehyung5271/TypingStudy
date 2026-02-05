@@ -1,9 +1,15 @@
 import { createContext, useContext, useState } from "react";
+import conceptsData from "../data/concepts"; // Import initial concepts data
 
 const ConceptContext = createContext();
 
 export function ConceptProvider({ children }) {
-  const [concepts, setConcepts] = useState([]);
+  const [concepts, setConcepts] = useState(
+    conceptsData.map((c) => ({
+      ...c,
+      memorized: false,
+    }))
+  );
 
   const addConcept = (concept) => {
     setConcepts(prev => [...prev, concept]);

@@ -58,11 +58,11 @@ function TypingPage() {
   }, [inputs, lines]);
 
   return (
-    <>
+    <div style={{ padding: "20px" }}> {/* Added padding to the main container */}
       <h1>{concept.title}</h1>
-      <p>✍️ 깜지 {count}번째</p>
+      <p style={{ marginBottom: "20px" }}>✍️ 깜지 {count}번째</p> {/* Added margin-bottom */}
 
-      <div style={{ marginBottom: "12px" }}>
+      <div style={{ marginBottom: "20px" }}> {/* Increased margin-bottom */}
         <div
           style={{
             width: "100%",
@@ -80,7 +80,7 @@ function TypingPage() {
             }}
           />
         </div>
-        <p>📊 진행률 {progress}%</p>
+        <p style={{ marginTop: "10px" }}>📊 진행률 {progress}%</p> {/* Added margin-top */}
       </div>
 
       {lines.map((line, index) => (
@@ -106,11 +106,17 @@ function TypingPage() {
           right: 20,
           bottom: 20,
           fontSize: "20px",
+          padding: "10px 15px", 
+          borderRadius: "5px", 
+          border: "none", 
+          backgroundColor: "#4caf50", 
+          color: "white",
+          cursor: "pointer", 
         }}
       >
         ✅ 외웠다
       </button>
-    </>
+    </div>
   );
 }
 

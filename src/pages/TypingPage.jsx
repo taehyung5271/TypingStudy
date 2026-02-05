@@ -18,7 +18,7 @@ function TypingPage() {
     return <p>개념을 찾을 수 없습니다.</p>;
   }
 
-  const lines = concept.text.split("\n").map((line) => line.trim());
+  const lines = concept.text.split("\n").map((line) => line.trim()).filter(line => line !== '');
 
   const [inputs, setInputs] = useState(Array(lines.length).fill(""));
   const [count, setCount] = useState(concept?.count ?? 0);

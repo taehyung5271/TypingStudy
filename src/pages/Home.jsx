@@ -26,7 +26,7 @@ function Home() {
   return (
     <>
       <UploadArea onFileUpload={handleFileUpload} />
-      <h2>Uploaded Texts for Typing Practice</h2>
+      <h2>당신의 깜지 리스트</h2>
       <ConceptList concepts={concepts} onConceptClick={handleConceptClick} />
     </>
   );
